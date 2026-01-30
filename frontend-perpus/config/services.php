@@ -1,0 +1,57 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Third Party Services
+    |--------------------------------------------------------------------------
+    |
+    | This file is for storing the credentials for third party services such
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
+    | location for this type of information, allowing packages to have
+    | a conventional file to locate the various service credentials.
+    |
+    */
+
+    'postmark' => [
+        'key' => env('POSTMARK_API_KEY'),
+    ],
+
+    'resend' => [
+        'key' => env('RESEND_API_KEY'),
+    ],
+
+    'ses' => [
+        'key' => env('AWS_ACCESS_KEY_ID'),
+        'secret' => env('AWS_SECRET_ACCESS_KEY'),
+        'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
+    ],
+
+    'slack' => [
+        'notifications' => [
+            'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
+            'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
+        ],
+    ],
+
+    'gateway' => [
+        'base_url' => env('GATEWAY_BASE_URL'),
+    ],
+
+    'gateway' => [
+        'url' => env('GATEWAY_URL', 'http://localhost:8088'),
+    ],
+
+    'order' => [
+        'url' => env('ORDER_SERVICE_URL', 'http://localhost:8088'),
+    ],
+
+    'gateway_base' => env('GATEWAY_BASE', 'http://localhost:8088'),
+    'order_service_base' => env('ORDER_SERVICE_BASE', 'http://localhost:3002'),
+
+    'gateway_base' => env('GATEWAY_BASE', 'http://localhost:8088'),
+    'order_base'   => env('ORDER_BASE', 'http://localhost:3002'),
+
+
+];

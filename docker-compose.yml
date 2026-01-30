@@ -1,0 +1,68 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  user-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: user
+      POSTGRES_DB: userdb
+    ports:
+      - "5433:5432"
+
+  order-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: order
+      POSTGRES_PASSWORD: order
+      POSTGRES_DB: orderdb
+    ports:
+      - "5434:5432"
+
+  user-service:
+    build: ./services/user-service
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgres://user:user@user-db:5432/userdb
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+      - JWT_SECRET=supersecret
+      - JWT_EXPIRES=1d
+      - PORT=3001
+    depends_on:
+      - user-db
+    ports:
+      - "3001:3001"
+
+
+
+  order-service:
+    build: ./services/order-service
+    environment:
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+      - DATABASE_URL=postgres://order:order@order-db:5432/orderdb
+      - DB_HOST=order-db
+      - DB_PORT=5432
+      - DB_USER=order
+      - DB_PASS=order
+      - DB_NAME=orderdb
+    depends_on:
+      - rabbitmq
+      - order-db
+    ports:
+      - "3002:3002"
+
+
+  gateway:
+    image: nginx:alpine
+    ports:
+      - "8088:8080"
+    volumes:
+      - ./gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - user-service
+      - order-service
+
